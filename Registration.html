@@ -1,0 +1,70 @@
+<html>
+<head>
+<title>Home Page</title>
+<style>
+    *{
+        font-family:'cambria'
+    }
+    #header{
+        text-align: center;
+        margin:2%;
+    }
+    #header a{
+        text-decoration:none;
+        color:black;
+        margin-right:2%;
+    }
+    #account_selection{
+        padding:1%;
+    }
+    
+</style>
+</head>
+<body>
+    <div id = 'header'>
+        <h1>Aniruddha Motor Driving School</h1>
+        <a href = "">Home Page</a>
+        <a href = "learning">Learn Car/Bike</a>
+        <a href = "license">Generate License</a>
+        <select id="account_selection" onchange = 'location = this.value'>
+            <option>Add Account</option>
+            <option><a href = "login">login</a></option>
+            <option><a href = "registration">registration</a></option>
+        </select>
+    </div>
+    <h1>Welcome To Aniruddha's Motor Driving School</h1>
+    <h3>Where You Will Learn Driving Without Any Mistake</h3>
+    <p>This is Registration page</p>
+    <form method='POST'>
+        {% csrf_token %} {% comment %} this will not allowed to missuse of your data {% endcomment %} 
+        <input type='hidden' name='form_type' value='learner_registration_form'>
+        <h1>Register As A Learner</h1>
+        <label>Enter Your Full Name :- </label>
+        <input type = 'text' name='username' required><br>
+        <label>Enter Your Email Id :- </label>
+        <input type='email' name='useremailid' required ><br>
+        <label>Enter Your Mobile Number</label>
+        <input type='number' name='usernumber' required ><br>
+        <label>Enter Your Addhar Number</label>
+        <input type='number' name = 'useraadharno' required ><br>
+        {% comment %} later we will add login by aadhar card number {% endcomment %}
+        <input type = 'submit' value = 'Register'>
+    </form>
+    <form method='POST'>
+        {% csrf_token %}
+        <input type='hidden' name='form_type' value='trainer_registration_form'>
+        <h1>Register As A Trainer</h1>
+        <label>Enter Your Full Name :- </label>
+        <input type = 'text' name = 'trainer_name' required><br>
+        <label>Enter Your Email Id :- </label>
+        <input type='email' name = 'trainer_email' required ><br>
+        <label>Enter Your Mobile Number</label>
+        <input type='number' name = 'trainer_no' required ><br>
+        <label>Enter Your Addhar Number</label>
+        <input type='number' name = 'trainer_aadhar' required ><br>
+        {% comment %} later we will add login by aadhar card number {% endcomment %}
+        <input type = 'submit' value = 'Register'>
+    </form>
+
+</body>
+</html>

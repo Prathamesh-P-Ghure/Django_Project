@@ -1,0 +1,58 @@
+<html>
+<head>
+<title>Home Page</title>
+<style>
+    *{
+        font-family:'cambria'
+    }
+    #header{
+        text-align: center;
+        margin:2%;
+    }
+    #header a{
+        text-decoration:none;
+        color:black;
+        margin-right:2%;
+    }
+    #account_selection{
+        padding:1%;
+    }
+    
+</style>
+</head>
+<body>
+    <div id = 'header'>
+        <h1>Aniruddha Motor Driving School</h1>
+        <a href = "/">Home Page</a>
+        <a href = "learning">Learn Car/Bike</a>
+        <a href = "license">Generate License</a>
+        <select id="account_selection" onchange = 'location = this.value'>
+            <option>Add Account</option>
+            <option><a href = "login">login</a></option>
+            <option><a href = "registration">registration</a></option>
+        </select>
+    </div>
+    <div>
+        <form id='learning_license_form'>
+            <h3>Learning License</h3>
+            <label>Enter Your Name(As Per AAdhar Card)</label>
+            <input type='text' required ><br>
+            <label>Enter Aadhar Number(As Per AAdhar Card)</label>
+            <input type='number' required ><br>
+            <label>Enter Mobile Number(Linked with AAdhar Card)</label>
+            <input type='number' required ><br>
+            <label>Select DOB</label>
+            <input type='date' required ><br>
+            <input type='submit' value='Book Learning License Test'>
+        </form>
+        <form id='permanent_license_form'>
+            <h3>Permant License</h3>
+            <label>Enter Your Learning License Number</label>
+            <input type='number' required ><br>
+            <label>Select Your Test Day</label>
+            <input type='date' required ><br>
+            <input type='submit' value='Book Permenant License Test'>
+        </form>
+    </div>
+</body>
+</html>

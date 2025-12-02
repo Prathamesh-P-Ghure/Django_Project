@@ -1,0 +1,97 @@
+<html>
+<head>
+<title>Home Page</title>
+<style>
+    *{
+        font-family:'cambria'
+    }
+    #header{
+        text-align: center;
+        margin:2%;
+    }
+    #header a{
+        text-decoration:none;
+        color:black;
+        margin-right:2%;
+    }
+    #account_selection{
+        padding:1%;
+    }
+    
+</style>
+</head>
+<body>
+    <div id = 'header'>
+        <h1>Aniruddha Motor Driving School</h1>
+        <a href = "/">Home Page</a>
+        <a href = "learning">Learn Car/Bike</a>
+        <a href = "license">Generate License</a>
+        <select id="account_selection" onchange = 'location = this.value'>
+            <option>Add Account</option>
+            <option><a href = "login">login</a></option>
+            <option><a href = "registration">registration</a></option>
+        </select>
+    </div>
+    <p>This is my learning page</p>
+    <div id="forms_for_learning">
+        <div id='vehicle_form'>
+            <form>
+                <label>Enter Your Full Name</label>
+                <input type='text' required ><br>
+                <label>Enter Your Age</label>
+                <input type='number' required ><br>
+                <label>Enter Addhar Number</label>
+                <input type='number' required ><br>
+                <select required>
+                    <option>Select Your Time Slot</option>
+                    <option>7 AM To 9 AM</option>
+                    <option>11 AM To 1 PM</option>
+                    <option>4 PM To 6 PM</option>
+                    <option>7 PM To 9 PM</option>
+                </select><br>
+                <label>Select Vehichle Type</label>
+                <label>
+                    <input type='checkbox' onclick='vehicle_selection()' id='vehicle_choice1' required>2 Wheeler
+                </label>
+                <label>
+                    <input type='checkbox' onclick='vehicle_selection()' id='vehicle_choice2' required>4 Wheeler
+                </label><br>
+                <p id='dropdown_area'></p><br>
+                <input type='submit' value='Proceed For Learning'>
+            </form>
+        </div>
+    </div>
+    <script>
+            function vehicle_selection() {
+                let two = document.getElementById('vehicle_choice1');
+                let four = document.getElementById('vehicle_choice2');
+                let area = document.getElementById('dropdown_area');
+
+                // Clear previous dropdown
+                area.innerHTML = "";
+
+                if (two.checked) {
+                    area.innerHTML = `
+                        <select>
+                            <option>Bike Options</option>
+                            <option>Suzuki Intruder</option>
+                            <option>Avenger</option>
+                            <option>Hornet</option>
+                        </select>
+                    `;
+                }
+                if (four.checked) {
+                    area.innerHTML += `
+                        <select>
+                            <option>Car Options</option>
+                            <option>Volvo XC-90</option>
+                            <option>Honda Creta</option>
+                            <option>Suzuki Ciaz</option>
+                        </select>
+                    `;
+                }
+            }
+    </script>
+
+</body>
+</html>
